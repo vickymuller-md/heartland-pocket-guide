@@ -26,8 +26,42 @@ import { READINESS_STEPS, REFERRAL_CONTEXTS, REFERRAL_HANDOFF, RESPECTFUL_ESCALA
       ))}
     </ol>
     <p class="mt-4 text-sm">The downloadable pack includes role and coverage worksheets, a seven-stage paper packet, contact and correction logs, downtime reconciliation, 12 synthetic scenarios, an observation rubric and remediation records. Blank fields remain unresolved.</p>
-    <a href="/resources/heartland-local-readiness-training.md" download class="mt-3 inline-block rounded-full border border-[color:var(--color-cool)] bg-white px-4 py-2 text-sm font-semibold">Download worksheets and 12 scenarios (Markdown)</a>
-    <p class="mt-2 text-xs">Save the worksheets before an offline exercise. A prepared pack or completed worksheet is not proof of staff competence or permission for patient use.</p>
+  </section>
+
+  <section id="resources" class="mb-8 scroll-mt-28 rounded-2xl border border-grid bg-panel p-5" aria-labelledby="resource-heading">
+    <p class="mb-1 text-xs font-semibold tracking-wide text-cool/75">Toolkit v3.5.0-rc.1 · Pending clinical review</p>
+    <h2 id="resource-heading" class="text-lg font-semibold">Take the exercise offline</h2>
+    <p class="mt-2 text-sm">Open the guide online first and allow it to finish downloading. Save any copies you need for printing or editing. Use fictional roles only.</p>
+    <ul class="mt-4 grid gap-x-5 sm:grid-cols-2">
+      {[
+        ['heartland-overview.pdf', 'One-page overview', 'PDF'],
+        ['heartland-resource-profiles.html', 'Eight functions by shift', 'HTML'],
+        ['heartland-site-worksheets.pdf', 'Five blank worksheets', 'PDF'],
+        ['heartland-workload.xlsx', 'Staffing and absences', 'XLSX'],
+        ['heartland-site-and-pilot.md', 'Site and pilot guide', 'MD'],
+        ['heartland-local-readiness-training.md', 'Training and 12 scenarios', 'MD'],
+        ['heartland-protocol.pdf', 'Protocol draft · 45 pages', 'PDF'],
+      ].map(([file, title, format]) => (
+        <li class="border-t border-grid">
+          <a href={'/resources/' + file} download={format === 'HTML' ? undefined : file}
+            class="flex min-h-12 items-center justify-between gap-2 py-3 text-sm font-medium underline underline-offset-4">
+            <span>{title}</span><span class="text-xs">{format}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-3 text-xs">Editing the workbook requires a spreadsheet application. Use the paper worksheets as a fallback.</p>
+  </section>
+
+  <section class="mb-8 space-y-3 text-sm" aria-labelledby="rehearse">
+    <h2 id="rehearse" class="text-lg font-semibold">Rehearse a referral in both directions</h2>
+    <ol class="ml-5 list-decimal space-y-2">
+      <li>Use a synthetic case. The local team sends a request. The regional reviewer is absent and the patient does not answer. Who still owns the task? Which backup takes the next call?</li>
+      <li>The partner accepts only the consultation. Its plan arrives during an outage. Record the owner of the remaining work, reconcile the paper record and confirm how the plan reaches the patient or caregiver.</li>
+      <li>Compare hours needed with protected time for each role. Repeat with a key team member absent. Resolve any uncovered critical step, then repeat the exercise before considering a study.</li>
+    </ol>
+    <p>Agree on response times by urgency and a fallback for each shift. Never wait for a routine referral when an emergency pathway applies.</p>
+    <a class="font-semibold underline" href="/tiers">Review the eight functions by shift</a>
   </section>
 
   <section class="mb-8 space-y-3" aria-labelledby="pharmacy">
@@ -48,4 +82,32 @@ import { READINESS_STEPS, REFERRAL_CONTEXTS, REFERRAL_HANDOFF, RESPECTFUL_ESCALA
     <p class="text-sm">{REFERRAL_HANDOFF}</p>
     <p class="mt-4 text-xs">Separate ambulatory-entry validation and prospective patient evaluation remain deferred. This guide does not extend score applicability or replace an urgent/emergency pathway.</p>
   </section>
+  <section class="mt-8 space-y-3 text-sm" aria-labelledby="study">
+    <h2 id="study" class="text-lg font-semibold">Plan a feasibility assessment</h2>
+    <p>Before any real study, obtain clinical and institutional review, a funded plan, privacy and consent arrangements and a named regional partner.
+      Agree on minimum observations and thresholds for timely contact, returned referrals and documentation.</p>
+    <p>A proposed 90-day assessment at one or two rural sites would review exceptions weekly and staff, patient and caregiver feedback monthly.
+      Escalate safety concerns immediately. At day 90, decide whether to pause, adapt or consider extending to 12 months in total.
+      A short feasibility assessment cannot validate the score or establish clinical benefit.</p>
+    <div class="rounded-xl border border-grid bg-panel p-4">
+      <h3 class="font-semibold">Practice a day-90 decision</h3>
+      <p class="mt-2">A fictional team needs five referrals per month and four in five returned plans for two consecutive months. All other checks pass. Is there enough evidence to continue?</p>
+      <dl class="my-3 grid grid-cols-2 gap-3">
+        <div class="rounded-lg bg-terminal p-3"><dt>Month 2</dt><dd class="mt-1 font-semibold">4 of 5 returned</dd></div>
+        <div class="rounded-lg bg-terminal p-3"><dt>Month 3</dt><dd class="mt-1 font-semibold">3 of 3 returned</dd></div>
+      </dl>
+      <details>
+        <summary class="min-h-11 py-3 font-semibold underline">Check the decision</summary>
+        <p>Adapt or observe longer. The third month falls short of the minimum count. Keep the two periods separate. If any critical task has no owner, pause that activity and review the backup route immediately.</p>
+      </details>
+      <p class="mt-2 text-xs">Illustration only. Each site must justify its own criteria in advance.</p>
+    </div>
+    <p>For an Original Medicare heart failure referral, check the
+      <a class="underline" href="https://www.cms.gov/priorities/innovation/innovation-models/asm">CMS Ambulatory Specialty Model</a>
+      participant list for that year. From 2027 through 2031, the model applies to selected cardiologists in designated areas, subject to exceptions.
+      HEARTLAND use alone does not enroll a hospital or primary care practice.</p>
+  </section>
+  <p class="mt-6 border-t border-grid pt-4 text-sm print:hidden">When connected, try the
+    <a href="https://app.heartlandprotocol.org/guide#implementation-readiness" class="underline">interactive handoff</a>
+    or open the <a href="https://heartlandprotocol.org/implementation#resources" class="underline">network implementation guide</a>.</p>
 </BaseLayout>

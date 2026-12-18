@@ -71,7 +71,10 @@ const tierBorder: Record<keyof typeof CARE_PATHWAYS, string> = {
   </section>
 
   <section aria-labelledby="tiers" class="mb-8">
-    <h2 id="tiers" class="mb-3 text-lg font-semibold">Care pathways by tier</h2>
+    <h2 id="tiers" class="mb-3 text-lg font-semibold">Proposed pathways by discharge risk</h2>
+    <p class="mb-3 text-sm">Use only the defined inputs. Missing admission data cannot be replaced with current clinic readings.
+      Keep follow-up timing separate from <a href="/tiers" class="underline">site resource tiers</a>.
+      Identify a named owner and extra support when a required service cannot be delivered locally.</p>
     <div class="grid gap-3 sm:grid-cols-3">
       {tiers.map((t) => {
         const p = CARE_PATHWAYS[t];
@@ -134,6 +137,8 @@ const tierBorder: Record<keyof typeof CARE_PATHWAYS, string> = {
     <strong>Important disclaimer.</strong> This score is a pragmatic heuristic designed to
     supplement — not replace — validated prognostic instruments. It has not been statistically
     validated through derivation/validation cohorts with ROC analysis or calibration testing.
-    Formal validation using registry data is a planned next step.
+    The points do not express a probability of death or readmission. Table 6 compares model structure.
+    Predictive comparisons require a matched population, outcome and time horizon.
+    A short feasibility assessment can test input availability and workload.
   </aside>
 </BaseLayout>

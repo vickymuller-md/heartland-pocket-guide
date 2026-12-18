@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
@@ -42,9 +42,12 @@ test('the generated worker precaches every built page using the existing extensi
 
 test('every precached resource exists, including all figures and install icons', () => {
   const { entries } = workerContract();
+  assert.equal(new Set(entries.map(e => e.url)).size, entries.length);
+  assert.ok(entries.some(e => e.url === 'resources/heartland-resource-profiles.html' && e.revision));
+  assert.ok(!entries.some(e => e.url === 'resources'));
   for (const { url } of entries) {
     const file = pages.includes(url) ? (url === '/' ? 'index.html' : `${url}/index.html`) : url;
-    assert.ok(existsSync(new URL(file, output)), `missing precache resource ${url}`);
+    assert.ok(existsSync(new URL(file, output)) && statSync(new URL(file, output)).isFile(), `missing precache resource ${url}`);
   }
   for (const directory of ['figures', 'icons']) {
     for (const file of readdirSync(new URL(`../public/${directory}/`, import.meta.url))) {

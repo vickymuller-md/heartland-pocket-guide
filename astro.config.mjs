@@ -11,12 +11,12 @@ export default defineConfig({
   integrations: [
     AstroPWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'figures/*.jpg', 'icons/*.png'],
+      includeManifestIcons: false, // The glob below already covers every icon and figure.
       manifest: {
         name: 'Rural HF Pocket Guide',
         short_name: 'Pocket Guide',
         description:
-          'Offline educational implementation-support reference for the HEARTLAND Protocol.',
+          'Offline educational implementation-support resource for HEARTLAND.',
         start_url: '/',
         scope: '/',
         display: 'standalone',
@@ -35,7 +35,18 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,png,jpg,svg,webmanifest,woff2,md}'],
+        // The reviewed 45-page protocol is just over the Workbox 2 MiB default.
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        globPatterns: ['**/*.{html,js,css,png,jpg,svg,woff2,md,pdf,xlsx}'],
+        // Directory pages have clean routes. Preserve standalone HTML downloads
+        // verbatim so the profiles card is never rewritten to /resources.
+        manifestTransforms: [async (entries) => ({
+          manifest: entries.map(entry => ({
+            ...entry,
+            url: entry.url === 'index.html' ? '/' : entry.url.replace(/\/index\.html$/, ''),
+          })),
+          warnings: [],
+        })],
         navigateFallback: '/',
         cleanupOutdatedCaches: true,
       },

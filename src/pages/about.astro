@@ -12,14 +12,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1 class="mt-1 text-2xl font-bold sm:text-3xl">About this guide</h1>
   </header>
 
-  <section class="prose max-w-none space-y-4 text-sm leading-relaxed">
+  <section class="prose [overflow-wrap:anywhere] max-w-none space-y-4 text-sm leading-relaxed">
     <p>
-      The <strong>Rural HF Pocket Guide</strong> is a free, zero-login clinical reference for
+      The <strong>Rural HF Pocket Guide</strong> is an educational implementation-support resource for
       primary care clinicians managing heart failure in rural and resource-limited US settings.
-      Selected reference updates incorporate the <strong>HEARTLAND Implementation Toolkit V3.4.1</strong> (Heart failure
-      Evidence-based Access in Rural Treatment, Linking Advanced Network Delivery), deposited on
-      Zenodo in 2026 and described in a separate peer-reviewed technical report in
-      <em>Cureus</em> (2026).
+      This release candidate adds site planning and referral exercises for Toolkit v3.5.0-rc.1.
+      The archive citations below identify previous public versions. The separate <em>Cureus</em> report describes the original framework.
     </p>
     <p>
       This guide is a <em>reference-only</em> PWA. It does not accept patient input, track
@@ -29,7 +27,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
   </section>
 
-  <section class="mt-8">
+  <section class="mt-8 [overflow-wrap:anywhere]">
     <h2 class="mb-3 text-lg font-semibold">Sources &amp; DOIs</h2>
     <ul class="space-y-2 text-sm">
       <li class="rounded border border-[color:var(--color-grid)] bg-white p-3">
@@ -77,7 +75,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </ul>
   </section>
 
-  <section class="mt-8">
+  <section class="mt-8 [overflow-wrap:anywhere]">
     <h2 class="mb-3 text-lg font-semibold">Author</h2>
     <p class="text-sm leading-relaxed">
       <strong>Vicky Muller Ferreira, MD</strong> — ORCID
@@ -88,14 +86,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
   </section>
 
-  <section class="mt-8">
+  <section class="mt-8 [overflow-wrap:anywhere]">
     <h2 class="mb-3 text-lg font-semibold">How to cite</h2>
-    <pre class="overflow-x-auto rounded-lg border border-[color:var(--color-grid)] bg-white p-4 text-xs leading-relaxed"><code>Muller Ferreira V. Rural HF Pocket Guide (Version 0.2.2) [software]. Zenodo; 2026.
+    <pre class="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-lg border border-[color:var(--color-grid)] bg-white p-4 text-xs leading-relaxed"><code>Muller Ferreira V. Rural HF Pocket Guide (Version 0.2.2) [software]. Zenodo; 2026.
 doi:10.5281/zenodo.23076500.
 Available at: https://guide.heartlandprotocol.org</code></pre>
   </section>
 
-  <section class="mt-8">
+  <section class="mt-8 [overflow-wrap:anywhere]">
     <h2 class="mb-3 text-lg font-semibold">License</h2>
     <p class="text-sm leading-relaxed">
       Dual licence by type of artefact. <strong>Code and structure:</strong>

@@ -31,7 +31,9 @@ test('built readiness page links the packaged exercise material and three referr
   assert.match(html, /href="\/resources\/heartland-local-readiness-training.md"/);
   const pack = read('dist/resources/heartland-local-readiness-training.md');
   assert.equal([...pack.matchAll(/^\|S\d{2} —/gm)].length, 12);
-  assert.doesNotMatch(pack, /\/Users\/|## 12\.|Rodrigo/);
+  assert.doesNotMatch(pack, /\/Users\/|Source mapping and maintenance|Rodrigo/);
+  assert.match(pack, /Cross-site rehearsal/);
+  assert.match(pack, /Decisions still required/);
   assert.match(read('dist/sw.js'), /resources\/heartland-local-readiness-training\.md/);
   for (const name of ['01_Pocket_Card_GDMT_v341.png', '07_Implementation_Tiers_Summary_v341.png']) {
     assert.ok(read('dist/sw.js').includes(name), `versioned card is precached: ${name}`);

@@ -26,7 +26,7 @@ const cards: { file: string; title: string }[] = [
       <p class="text-xs font-semibold uppercase tracking-widest text-[color:var(--color-alert-deep)]">Protocol figures</p>
       <h1 class="mt-1 text-2xl font-bold sm:text-3xl">Pocket Card Gallery</h1>
       <p class="mt-2 max-w-2xl text-sm text-[color:var(--color-cool)]/80">
-        Ten educational reference cards; check each version and its prototype/distribution limits.
+        These historical figures retain their original labels and restrictions. Use the <a class="underline" href="/tiers">tier comparison</a> for site planning.
         Availability is not authorization for direct patient care. Once cached, cards are available offline.
         Click any card to open at full resolution — then long-press (mobile) or
         right-click to save.
@@ -35,6 +35,12 @@ const cards: { file: string; title: string }[] = [
     <PrintButton />
   </header>
 
+  <aside class="mb-6 space-y-2 rounded-lg border border-grid bg-panel p-4 text-sm">
+    <h2 class="font-semibold">Toolkit v3.5.0-rc.1 · Synthetic exercise</h2>
+    <p>Compare the <a class="underline" href="/resources/heartland-resource-profiles.html">eight functions by shift</a>
+      and open the <a class="underline" href="/readiness#resources">training materials</a> for the partner handoff.</p>
+    <p>The oxygen instruction on the historical red flags card is under clinical review. Keep it out of patient use.</p>
+  </aside>
   <ul class="grid gap-4 sm:grid-cols-2">
     {cards.map((c) => (
       <li class="overflow-hidden rounded-lg border border-[color:var(--color-grid)] bg-white">

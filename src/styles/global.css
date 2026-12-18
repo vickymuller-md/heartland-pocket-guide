@@ -106,7 +106,12 @@ details[open] > summary::after {
   details:not([open]) {
     open: true;
   }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
   table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
     break-inside: auto;
   }
   tr,

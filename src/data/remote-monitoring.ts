@@ -1,5 +1,5 @@
 // MIRROR — source of truth: heartland-app/lib/remote-monitoring/constants.ts
-// Protocol v3.3 Module 5. Do not edit without syncing upstream.
+// Candidate v0.3.0-rc.1. Module 5 follows the app. Keep alerts in descending urgency for print.
 
 export type SeverityLevel = 'emergency' | 'urgent' | 'same-day';
 
@@ -13,7 +13,7 @@ export interface RedFlagAlert {
 export interface BillingCode {
   code: string;
   description: string;
-  reimbursement: string;
+  verification: string;
 }
 
 export interface TimHf2Outcome {
@@ -67,41 +67,96 @@ export const RED_FLAG_ALERTS: RedFlagAlert[] = [
 ];
 
 export const BILLING_CODES: BillingCode[] = [
-  { code: '99453', description: 'RPM setup and patient education — one-time, not monthly', reimbursement: '$21.71' },
-  { code: '99445', description: 'RPM device supply, 2-15 days of data in 30 days (new in CY2026)', reimbursement: '$52.11' },
-  { code: '99454', description: 'RPM device supply, 16-30 days of data in 30 days', reimbursement: '$52.11' },
-  { code: '99470', description: 'RPM treatment management, first 10 min (new in CY2026)', reimbursement: '$26.05' },
-  { code: '99457', description: 'RPM treatment management, first 20 min', reimbursement: '$51.77' },
-  { code: '99458', description: 'RPM treatment management, each additional 20 min', reimbursement: '$41.42' },
   {
-    code: '98984 / 98985 / 98979',
-    description: 'RTM device supply 2-15 days; RTM device supply 16-30 days; RTM management first 10 min',
-    reimbursement: '$52.11 / $51.44 / $26.39',
+    code: '99453',
+    description: 'RPM initial setup and patient education (one-time, not monthly)',
+    verification: 'Confirm device, setup, episode, consent, and payer requirements.',
   },
-  { code: '98978 / 98986', description: 'RTM device supply, cognitive behavioral therapy', reimbursement: 'Status C — not paid under the PFS' },
+  {
+    code: '99445',
+    description: 'RPM device supply and data transmission, 2-15 days in 30 days (added in CY2026)',
+    verification:
+      'Confirm current monitoring-day, connected-device, and transmission rules. Not additive with 99454: bill one or the other.',
+  },
+  {
+    code: '99454',
+    description: 'RPM device supply and data transmission, 16-30 days in 30 days',
+    verification:
+      'Confirm current monitoring-day, connected-device, and transmission rules. Not additive with 99445: bill one or the other.',
+  },
+  {
+    code: '99470',
+    description: 'RPM treatment management, first 10 minutes (added in CY2026)',
+    verification:
+      'Confirm interactive communication, time, personnel, supervision, and payer rules. Not additive with 99457: bill one or the other.',
+  },
+  {
+    code: '99457',
+    description: 'RPM treatment management, first 20 minutes',
+    verification:
+      'Confirm interactive communication, time, personnel, supervision, and payer rules. Not additive with 99470: bill one or the other.',
+  },
+  {
+    code: '99458',
+    description: 'RPM treatment management, each additional 20 minutes',
+    verification: 'Confirm incremental time and all base-code requirements.',
+  },
+  {
+    code: '98975-98986',
+    description: 'Remote therapeutic monitoring code family (expanded in CY2026)',
+    verification:
+      'Do not substitute RTM for RPM. Verify the specific service, device, data and payer rules. For status C, ask the Medicare Administrative Contractor about local pricing.',
+  },
 ];
 
-export const BILLING_CODES_NOTE =
-  'National non-facility amounts calculated from the CMS CY2026 PFS relative value file (released 30/06/2026) at the non-QP conversion factor of $33.40; verified 2026-09-17. Local rates differ — confirm current MPFS amounts for your region. The 2-15 day and 16-30 day device codes are alternatives, not additive; the same applies to the first-10-minute and first-20-minute management codes. G0511 and G0512 no longer exist in the CY2026 PFS: RHC/FQHC bill the individual codes plus APCM (G0556 $16.37, G0557 $53.78, G0558 $117.24).';
+export const CMS_2026_PFS_URL =
+  'https://www.cms.gov/medicare/payment/fee-schedules/physician/federal-regulation-notices/cms-1832-f';
 
-export const REVENUE_POTENTIAL =
-  'Facility revenue, not clinician income: the base case is $103.88/month (99454 + 99457). The $150-200 range requires 40-60 minutes of billed management every month (99454 + 99457 + one 99458 = $145.30; + two = $186.72), and excludes 99453, which is a one-time setup.';
+export const CMS_2027_PFS_URL =
+  'https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule';
 
+export const MONITORING_POLICY = {
+  device:
+    'Medicare remote physiologic monitoring (RPM) requires a qualifying connected device and automatic transmission. A paper diary, a phone call or manual entry alone cannot establish eligibility.',
+  overlap:
+    'RHCs and FQHCs should verify each service and any overlapping time or activities. Check advanced primary care management (APCM) requirements separately before including it.',
+  funding:
+    'Budget first with no incremental collections. Include training, devices, connectivity, staff time and backup coverage. Track amounts billed, allowed, denied and collected separately.',
+  nextYear:
+    'For CY2027, Medicare revises payment calculations and requires a separately reportable initiating visit when starting RPM or remote therapeutic monitoring (RTM). RTM is limited to established patients.',
+} as const;
+
+export const MONITORING_SOURCES = [
+  { label: 'CMS RPM device requirements', url: 'https://www.cms.gov/medicare/coverage/telehealth/remote-patient-monitoring' },
+  { label: 'CMS monitoring codes, Tables 5 and 6', url: 'https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/care-management/transitional-care-management-services' },
+  { label: 'CMS payment status indicators', url: 'https://www.cms.gov/help/status-indicators' },
+  { label: 'CMS rural clinic and health center services', url: 'https://www.cms.gov/files/document/r13600bp.pdf#page=16' },
+  { label: 'CMS CY 2026 Physician Fee Schedule', url: CMS_2026_PFS_URL },
+  { label: 'CMS CY 2027 Physician Fee Schedule', url: CMS_2027_PFS_URL },
+] as const;
+
+// ==========================================================================
+// TIM-HF2 Evidence — Section 5.1
+// Source: reference/clinical_content.md, Module 5, Section 5.1
+// ==========================================================================
 export const TIM_HF2_EVIDENCE: TimHf2Evidence = {
   name: 'TIM-HF2',
   year: 2018,
   outcomes: [
     {
-      outcome: 'All-cause mortality',
-      result: 'HR 0.70 (95% CI 0.50-0.96) — 30% reduction',
+      // Koehler 2018: all-cause death was a secondary endpoint; the primary endpoint was days lost.
+      outcome: 'All-cause mortality (secondary endpoint)',
+      result: 'HR 0.70 (95% CI 0.50-0.96) \u2014 30% lower all-cause death',
     },
     {
-      outcome: 'Days lost to hospitalization',
-      result: '4.88% vs 6.64%',
+      // TIM-HF2 primary endpoint, PMID 30153985.
+      outcome: 'Days lost to unplanned CV admission or all-cause death (primary endpoint)',
+      result: '4.88% vs 6.64% of days per year (remote management vs usual care)',
     },
     {
+      // Prespecified 2025 analysis (Lancet Reg Health Eur): benefit rose with travel distance to the cardiologist.
       outcome: 'Key finding',
-      result: 'Patients living farther from cardiologists benefit most',
+      result: 'Benefit greatest at longer travel distances to the cardiologist (prespecified 2025 analysis)',
     },
   ],
 };

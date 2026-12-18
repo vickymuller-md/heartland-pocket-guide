@@ -1,4 +1,5 @@
 ---
+import { version } from '../../package.json';
 import HeartLineMark from './HeartLineMark.astro';
 import { HEARTLAND_NETWORK, HEARTLAND_EXTERNAL_LINKS } from '@heartland/ui/tokens/network';
 
@@ -17,9 +18,8 @@ const year = new Date().getFullYear();
           </span>
         </a>
         <p class="mt-4 max-w-md font-editorial text-[14.5px] leading-relaxed text-cool/70">
-          Offline-first educational reference incorporating selected Toolkit V3.4.1 updates
-          and operational clarifications in reference tables, versioned pocket cards and local-readiness exercises. No login,
-          no patient data, no vendor lock-in.
+          Offline educational implementation-support resource for synthetic exercises.
+          Compare coverage, rehearse referrals and check equipment and staffing costs. No patient input.
         </p>
         <p class="mt-6 font-editorial text-[12.5px] leading-relaxed text-stone">
           Built by Vicky Muller Ferreira, MD. For licensed clinicians only. Publication does not establish
@@ -38,6 +38,8 @@ const year = new Date().getFullYear();
           <li><a href="/red-flags" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Red Flags</a></li>
           <li><a href="/titration" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Titration</a></li>
           <li><a href="/risk-score" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Risk Score</a></li>
+          <li><a href="/tiers" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Implementation Tiers</a></li>
+          <li><a href="/rpm-billing" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Monitoring costs</a></li>
           <li><a href="/cards" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Pocket Cards</a></li>
           <li><a href="/readiness" class="inline-flex items-baseline gap-1 text-cool/80 transition-colors hover:text-alert">Local Readiness</a></li>
         </ul>
@@ -132,7 +134,7 @@ const year = new Date().getFullYear();
       class="mt-14 flex flex-col gap-3 border-t border-grid pt-6 font-editorial text-[12.5px] text-stone md:flex-row md:items-center md:justify-between"
     >
       <p>© {year} Vicky Muller Ferreira, MD · Code MIT · Clinical content CC BY-NC 4.0</p>
-      <p>Heartland · Guide · v0.2.2 · open source</p>
+      <p>Heartland · Guide · v{version} · open source</p>
     </div>
   </div>
 </footer>

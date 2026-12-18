@@ -1,10 +1,8 @@
 # Rural HF Pocket Guide
 
-> Offline-capable, zero-login Progressive Web App exposing the essential clinical reference
-> content of the **HEARTLAND Protocol**, incorporating Toolkit V3.4.1 operational clarifications, for professionals studying heart
-> failure in rural and resource-limited US settings.
+**Release candidate v0.3.0-rc.1, pending clinical review.** This offline educational implementation-support resource adds a site rehearsal, referral exercises and monitoring cost checks for the proposed HEARTLAND implementation toolkit v3.5.0-rc.1. The archive links below identify earlier work. See [candidate notes](RELEASE_NOTES_v0.3.0-rc.1.md).
 
-**Live site:** https://guide.heartlandprotocol.org
+**Published site:** https://guide.heartlandprotocol.org
 **Author:** Vicky Muller Ferreira, MD
 **License:** dual — code MIT ([`LICENSE`](LICENSE)); clinical content CC BY-NC 4.0
 ([`LICENSE-CONTENT.md`](LICENSE-CONTENT.md))
@@ -18,26 +16,29 @@ The v0.2.2 archive identifies source commit `3afd6e5`; later citation-only updat
 
 ## What this is
 
-A lightweight static PWA. Any clinician can reach the content in five seconds on a phone —
-no registration, no auth, no account. Once installed on the home screen it works offline.
+A static PWA for professionals studying rural heart failure workflows. The guide needs no account. Once installed and cached, it works offline. Use synthetic scenarios only.
 
 Reference-only: there are no patient-data inputs. For interactive tools (risk calculator,
 titration workflows, reports) see the sibling application at <https://heartlandprotocol.org>.
 
 ## Contents
 
-Ten reference pages with selected Toolkit V3.4.1 operational clarifications. The gallery identifies two revised V3.4.1 cards separately from preserved historical figures; it does not authorize prototype distribution to patients.
+Ten reference pages include the current working revisions and preserved V3.4.1 cards. The gallery identifies two revised V3.4.1 cards separately from preserved historical figures; it does not authorize prototype distribution to patients.
 
 1. Home — quick navigation
 2. GDMT quick reference — HFrEF quadruple therapy + HFpEF priority ladder
 3. Red flags alert card — six triggers with required actions
 4. Telephone titration — 5-step checklist + decision algorithm
-5. RPM billing codes (CY2026) — CPT 99445/99453/99454/99457/99458/99470 + RTM
+5. Monitoring costs and codes — CY2026 examples, CY2027 changes, local verification and funding gaps
 6. HEARTLAND risk score — 10 variables, tier thresholds, care pathways
-7. Implementation tiers — Tier 1 / Tier 2 / Tier 3 across 8 operational dimensions
+7. Implementation tiers — eight operational dimensions, shift coverage and accepted partner roles
 8. Pocket card gallery — 10 current links (two versioned PNG cards and eight preserved JPG figures)
 9. About — sources, DOIs, citation, license
-10. Local readiness — four-step guide, referral contexts and downloadable 12-scenario training pack
+10. Local readiness — a referral rehearsal, 12 synthetic scenarios and a proposed feasibility assessment
+
+### Exercise materials
+
+Download the [training pack](public/resources/heartland-local-readiness-training.md), [site and pilot guide](public/resources/heartland-site-and-pilot.md) and [printable worksheets](public/resources/heartland-site-worksheets.pdf). Keep the files together so their relative links work. The offline set also includes the [overview](public/resources/heartland-overview.pdf), [protocol draft](public/resources/heartland-protocol.pdf), [resource profiles](public/resources/heartland-resource-profiles.html) and [workload workbook](public/resources/heartland-workload.xlsx). These seven files belong to the v3.5.0-rc.1 review candidate. Use synthetic exercises only. Links to external sources still need connectivity. Completed exercises confer no clinical privileges or study authorization.
 
 ## Stack
 
@@ -69,13 +70,14 @@ npm run preview  # serves dist/ on localhost:4321
 
 ## Content provenance
 
-All clinical values are mirrored from the HEARTLAND app source of truth:
+The following app sources supply the clinical and operational content:
 
 - `heartland-app/lib/gdmt/constants.ts`
 - `heartland-app/lib/remote-monitoring/constants.ts`
 - `heartland-app/lib/risk-score/constants.ts`
 - `heartland-app/reference/clinical_content.md`
 - `heartland-app/lib/implementation/constants.ts`
+- `heartland-app/public/resources/` for the seven reviewed files used by the offline exercises
 - Versioned figures under `Protocol Figures/` (retain historical originals)
 
 These are copied, not imported, to keep the two builds decoupled. If the upstream protocol
@@ -84,11 +86,11 @@ is updated, re-sync the affected `src/data/` files and explicitly map versioned 
 ## Deployment
 
 Target host: Vercel, domain `guide.heartlandprotocol.org`. No server-side code — the full
-site renders to static HTML + assets. Service worker precaches everything.
+site renders to static HTML + assets. The service worker precaches local reference pages and resources.
 
 ## How to cite
 
-The citation below identifies the immutable v0.2.2 source archive. See [RELEASE_NOTES_v0.2.2.md](RELEASE_NOTES_v0.2.2.md) for the operational clarifications. Historical versions remain preserved in Zenodo.
+The citation below and the preserved `.zenodo.json` metadata identify the v0.2.2 source archive. Do not reuse its DOI or publication date for the candidate. See [RELEASE_NOTES_v0.2.2.md](RELEASE_NOTES_v0.2.2.md) for the operational clarifications. Historical versions remain preserved in Zenodo.
 
 > Muller Ferreira V. Rural HF Pocket Guide (Version 0.2.2) [software]. Zenodo; 2026.
 > doi:10.5281/zenodo.23076500. Available at https://guide.heartlandprotocol.org.

@@ -39,34 +39,34 @@ const rows: { component: string; tier1: string; tier2: string; tier3: string }[]
   },
   {
     component: 'CHW',
-    tier1: 'Alternative / family',
-    tier2: 'High-risk only',
-    tier3: 'Integrated team member',
+    tier1: 'Confirm a willing, appropriate alternative',
+    tier2: 'Targeted capacity for higher needs',
+    tier3: 'Integrated community support',
   },
   {
     component: 'Financial',
     tier1: 'Generic bridge + coordinated assistance when indicated',
     tier2: 'PAP pursuit + generic bridge',
-    tier3: 'Full navigation + 340B + PAP',
+    tier3: 'Coordinated assistance and locally verified access',
   },
 ];
 
 const meta: Record<TierKey, { label: string; tagline: string; border: string; badge: string }> = {
   tier1: {
     label: 'Tier 1 — Minimal',
-    tagline: 'Small clinics / CAH; solo provider; limited staff. Start here.',
+    tagline: 'A named clinician and coordinator test paper records, phone calls and missed contacts.',
     border: 'border-[color:var(--color-success)]',
     badge: 'bg-[color:var(--color-success)] text-white',
   },
   tier2: {
     label: 'Tier 2 — Standard',
-    tagline: 'Regional clinic with PharmD / RN champion; hybrid monitoring.',
+    tagline: 'A coordinator tests how phone, paper and digital records fit together during follow-up.',
     border: 'border-[color:var(--color-warning)]',
     badge: 'bg-[color:var(--color-warning)] text-white',
   },
   tier3: {
     label: 'Tier 3 — Advanced',
-    tagline: 'Multidisciplinary program with CHW integration and automated RPM.',
+    tagline: 'A regional team tests shared review, specialist coverage and return of the care plan.',
     border: 'border-[color:var(--color-cool)]',
     badge: 'bg-[color:var(--color-cool)] text-white',
   },
@@ -80,11 +80,10 @@ const meta: Record<TierKey, { label: string; tagline: string; border: string; ba
 >
   <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-widest text-[color:var(--color-alert-deep)]">Module 8.2</p>
+      <p class="text-xs font-semibold uppercase tracking-widest text-[color:var(--color-alert-deep)]">Table 2</p>
       <h1 class="mt-1 text-2xl font-bold sm:text-3xl">Implementation Tiers</h1>
       <p class="mt-2 max-w-2xl text-sm text-[color:var(--color-cool)]/80">
-        Resource tiers describe delivery capacity, not different standards of clinically indicated care.
-        Identify the available staff and resources, then document gaps and additional support needed for the individual care plan.
+        Compare the tasks each team can cover. A facility designation, bed count or rural location alone cannot assign a tier.
       </p>
     </div>
     <PrintButton />
@@ -98,6 +97,19 @@ const meta: Record<TierKey, { label: string; tagline: string; border: string; ba
     <a href="/readiness" class="font-semibold underline">Open the local readiness and referral-context guide</a>
   </aside>
 
+  <section class="mb-6 space-y-2 text-sm" aria-labelledby="capacity">
+    <h2 id="capacity" class="text-lg font-semibold">Check each function by shift</h2>
+    <p>Two reviewers independently record what they can verify for each row. Use the site worksheets to
+      mark demonstrated local coverage (L), an accepted partner task (P), a known gap (G) or an unverified
+      function (U). Leave the profile incomplete when evidence is missing. Never default to Tier 1.</p>
+    <p>Record the hours, responsible role, backup, available evidence and next review.
+      A regional service can accept a single task without taking over the case.
+      Pause any affected activity if a critical gap remains.</p>
+    <p>At a Rural Emergency Hospital, test the emergency, observation and available outpatient transfer routes.
+      Confirm which partner can receive a transfer before assuming inpatient capacity.</p>
+  </section>
+
+  <h2 id="tier-cards" class="mb-3 text-lg font-semibold">Examples to rehearse</h2>
   <section aria-labelledby="tier-cards" class="mb-8 grid gap-3 sm:grid-cols-3">
     {(['tier1', 'tier2', 'tier3'] as const).map((k) => (
       <article class:list={['rounded-lg border-2 bg-white p-4', meta[k].border]}>

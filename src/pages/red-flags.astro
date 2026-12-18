@@ -24,7 +24,7 @@ const severityStyle: Record<string, { card: string; badge: string; label: string
 
 <BaseLayout
   title="Red Flags Alert Card"
-  description="Heart failure red flag alerts — threshold values and required actions."
+  description="Educational comparison of alert criteria for a synthetic escalation exercise. Clinical review pending."
   pageId="red-flags"
 >
   <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -32,13 +32,18 @@ const severityStyle: Record<string, { card: string; badge: string; label: string
       <p class="text-xs font-semibold uppercase tracking-widest text-[color:var(--color-alert-deep)]">Module 5.2</p>
       <h1 class="mt-1 text-2xl font-bold sm:text-3xl">Red Flags Alert Card</h1>
       <p class="mt-2 max-w-2xl text-sm text-[color:var(--color-cool)]/80">
-        Escalate in descending order — emergency, urgent, same-day. These are nurse/MA-level triage
-        triggers that all require provider awareness.
+        Use the approved emergency route immediately when indicated. Trained team members can recognize and report concerns.
+        Identify the authorized clinician and covering reviewer for each shift, including phone and paper follow-up.
       </p>
     </div>
     <PrintButton />
   </header>
 
+  <aside class="mb-5 rounded-lg border border-grid bg-panel p-4 text-sm">
+    <strong>Oxygen alert under review.</strong> The older paper card and the software use different rules.
+    Keep this comparison within synthetic training. A missing software flag cannot rule out an emergency.
+    <a class="underline" href="/resources/heartland-protocol.pdf#page=27">See draft section 5.2 (PDF)</a>.
+  </aside>
   <section aria-label="Red flag alerts">
     <ul class="grid gap-3">
       {RED_FLAG_ALERTS.map((a) => {
@@ -62,7 +67,7 @@ const severityStyle: Record<string, { card: string; badge: string; label: string
 
   <section class="mt-8 rounded-lg border border-[color:var(--color-grid)] bg-white p-5">
     <h2 class="text-sm font-semibold uppercase tracking-wide text-[color:var(--color-cool)]/70">
-      When in doubt
+      Emergency and medication safeguards
     </h2>
     <p class="mt-2 text-sm leading-relaxed">
       Any chest pain, syncope, or new severe dyspnea: <strong>call 911</strong>. If the patient is

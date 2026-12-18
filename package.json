@@ -1,8 +1,8 @@
 {
   "name": "heartland-pocket-guide",
   "type": "module",
-  "version": "0.2.2",
-  "description": "Rural HF Pocket Guide — offline-capable PWA clinical reference for the HEARTLAND Protocol.",
+  "version": "0.3.0-rc.1",
+  "description": "Offline educational implementation-support resource for rural heart failure workflows.",
   "license": "MIT",
   "author": "Vicky Muller Ferreira, MD",
   "homepage": "https://guide.heartlandprotocol.org",
@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
-    "@heartland/ui": "github:vickymuller-md/heartland-ui#v0.2.4",
+    "@heartland/ui": "github:vickymuller-md/heartland-ui#v0.3.0-rc.1",
     "@tailwindcss/vite": "^4.2.2",
     "@vite-pwa/astro": "^1.2.0",
     "astro": "7.3.5",

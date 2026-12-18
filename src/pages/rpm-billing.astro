@@ -3,37 +3,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PrintButton from '../components/PrintButton.astro';
 import {
   BILLING_CODES,
-  BILLING_CODES_NOTE,
-  REVENUE_POTENTIAL,
+  MONITORING_POLICY,
+  MONITORING_SOURCES,
   TIM_HF2_EVIDENCE,
 } from '../data/remote-monitoring';
 ---
 
 <BaseLayout
-  title="RPM Billing Codes"
-  description="CY2026 CPT codes for Remote Patient Monitoring in heart failure — amounts, requirements, and TIM-HF2 evidence."
+  title="Monitoring costs and codes"
+  description="Plan staff time and equipment for remote monitoring. Check RPM and RTM rules by payer, setting and year."
   pageId="rpm-billing"
 >
   <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div>
       <p class="text-xs font-semibold uppercase tracking-widest text-[color:var(--color-alert-deep)]">Module 5.3</p>
-      <h1 class="mt-1 text-2xl font-bold sm:text-3xl">RPM Billing Codes (CY2026)</h1>
+      <h1 class="mt-1 text-2xl font-bold sm:text-3xl">Monitoring costs and codes</h1>
       <p class="mt-2 max-w-2xl text-sm text-[color:var(--color-cool)]/80">
-        {REVENUE_POTENTIAL}
+        {MONITORING_POLICY.funding}
       </p>
     </div>
     <PrintButton />
   </header>
 
+  <section class="mb-6 space-y-3 rounded-lg border border-grid bg-white p-5 text-sm" aria-labelledby="requirements">
+    <h2 id="requirements" class="text-lg font-semibold">Before estimating receipts</h2>
+    <p>{MONITORING_POLICY.device}</p>
+    <p>{MONITORING_POLICY.overlap}</p>
+    <p>{MONITORING_POLICY.nextYear}</p>
+    <p>Verify the payer, date, setting, eligible professional, supervision, consent and documentation.
+      Separate launch costs from recurring costs and identify who will cover a shortfall.
+      A resource tier, risk level or monitoring track cannot establish payment eligibility.</p>
+  </section>
+
   <section aria-labelledby="codes" class="mb-8">
-    <h2 id="codes" class="sr-only">Billing codes</h2>
+    <h2 id="codes" class="mb-3 text-lg font-semibold">CY2026 code examples</h2>
     <div class="overflow-x-auto rounded-lg border border-[color:var(--color-grid)] bg-white">
       <table class="w-full border-collapse text-sm">
         <thead class="bg-[color:var(--color-terminal-deep)] text-left">
           <tr>
             <th class="p-3 font-semibold">Code</th>
             <th class="p-3 font-semibold">Description</th>
-            <th class="p-3 font-semibold">Approx. reimbursement</th>
+            <th class="p-3 font-semibold">What to verify</th>
           </tr>
         </thead>
         <tbody>
@@ -41,17 +51,20 @@ import {
             <tr class="border-t border-[color:var(--color-grid)] align-top">
               <td class="p-3 font-mono text-sm font-semibold text-[color:var(--color-cool)]">{c.code}</td>
               <td class="p-3">{c.description}</td>
-              <td class="p-3 font-mono text-[color:var(--color-cool)]/80">{c.reimbursement}</td>
+              <td class="p-3 text-[color:var(--color-cool)]/80">{c.verification}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="mt-2 text-xs text-[color:var(--color-cool)]/60">{BILLING_CODES_NOTE}</p>
+    <p class="mt-3 text-sm">Check the current descriptor and reporting period for each code.
+      Review RTM requirements separately for each modality.</p>
   </section>
 
   <section aria-labelledby="tim" class="mb-8 rounded-lg border border-[color:var(--color-grid)] bg-white p-5">
     <h2 id="tim" class="text-base font-semibold">{TIM_HF2_EVIDENCE.name} ({TIM_HF2_EVIDENCE.year}) — key outcomes</h2>
+    <p class="mt-2 text-sm">This trial examined a selected German population.
+      Its results do not establish HEARTLAND outcomes or billing eligibility.</p>
     <dl class="mt-3 divide-y divide-[color:var(--color-grid)]">
       {TIM_HF2_EVIDENCE.outcomes.map((o) => (
         <div class="flex flex-col gap-1 py-2 sm:flex-row sm:items-baseline sm:gap-4">
@@ -60,18 +73,18 @@ import {
         </div>
       ))}
     </dl>
+    <p class="mt-3 text-xs">
+      <a href="https://pubmed.ncbi.nlm.nih.gov/30153985/" class="underline">TIM-HF2 primary report</a>
+      and <a href="https://pubmed.ncbi.nlm.nih.gov/40672055/" class="underline">prespecified distance analysis</a>.
+    </p>
   </section>
 
-  <section aria-labelledby="requirements" class="rounded-lg border border-[color:var(--color-grid)] bg-[color:var(--color-terminal-deep)] p-5">
-    <h2 id="requirements" class="text-sm font-semibold uppercase tracking-wide text-[color:var(--color-cool)]/70">
-      Documentation requirements (core)
-    </h2>
-    <ul class="mt-3 list-inside list-disc space-y-1 text-sm">
-      <li>Initial patient consent to RPM (once per year).</li>
-      <li>99454 requires <strong>16–30 days</strong> of device data in a 30-day period; 99445 covers 2–15 days. They are alternatives, never both.</li>
-      <li>99457 / 99458 require <strong>interactive communication</strong> (phone or video) during clinical time.</li>
-      <li>All time spent must be documented — total minutes by discipline.</li>
-      <li>RHC/FQHC: <strong>G0511 and G0512 were removed from the CY2026 PFS</strong> — bill the individual RPM codes plus APCM (G0556 / G0557 / G0558).</li>
+  <section aria-labelledby="sources" class="rounded-lg border border-grid bg-panel p-5 text-sm">
+    <h2 id="sources" class="font-semibold">CMS sources reviewed December 18, 2026</h2>
+    <ul class="mt-3 space-y-2">
+      {MONITORING_SOURCES.map(({ label, url }) => (
+        <li><a class="underline" href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>
+      ))}
     </ul>
   </section>
 </BaseLayout>

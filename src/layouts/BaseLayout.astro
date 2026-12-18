@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { pwaInfo } from 'virtual:pwa-info';
+import { version } from '../../package.json';
 import Nav from '../components/Nav.astro';
 import DisclaimerFooter from '../components/DisclaimerFooter.astro';
 
@@ -12,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = 'Offline clinical reference for rural heart failure management — HEARTLAND Toolkit V3.4.1 reference companion.',
+  description = 'HEARTLAND offline educational implementation-support resource for rural heart failure teams.',
   pageId,
 } = Astro.props;
 
@@ -73,6 +74,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://guide.heart
     <Nav pageId={pageId} />
     <main id="main" class="flex-1">
       <div class="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+        <p class="mb-5 border-b border-grid pb-3 text-sm text-cool">
+          Guide v{version} · Candidate pending clinical review · Synthetic exercises only.
+          For professional education. Not for direct patient care.
+        </p>
         <slot />
       </div>
     </main>

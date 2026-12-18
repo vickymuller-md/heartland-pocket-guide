@@ -15,7 +15,7 @@ test('the printable guide distinguishes the candidate from historical citations'
   for (const page of ['index.html', 'tiers/index.html', 'readiness/index.html', 'rpm-billing/index.html', 'about/index.html']) {
     const html = built(page);
     assert.ok(html.includes('Guide v' + version));
-    assert.match(html, /Candidate pending clinical review/);
+    assert.match(html, /Release candidate · Synthetic exercises only/);
     assert.doesNotMatch(html, /CY2026 national amounts|Approx. reimbursement|bill the individual RPM codes plus APCM/);
   }
 });

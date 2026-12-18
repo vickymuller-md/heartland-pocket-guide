@@ -1,6 +1,6 @@
 # Rural HF Pocket Guide v0.3.0-rc.1
 
-**Release candidate for review on 18 December 2026.** For educational exercises with synthetic cases. Clinical review remains pending. This exercise is not for patient care. The archived guide, its source identity and the existing gallery images remain unchanged.
+**Release candidate dated 18 December 2026.** Use fictional cases for these exercises. This release does not authorize patient care. The archived guide, its source identity and the existing gallery images remain unchanged.
 
 ## Site preparation
 

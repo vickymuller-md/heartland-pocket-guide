@@ -1,6 +1,6 @@
 # Rural HF Pocket Guide
 
-**Release candidate v0.3.0-rc.1, pending clinical review.** This offline educational implementation-support resource adds a site rehearsal, referral exercises and monitoring cost checks for the proposed HEARTLAND implementation toolkit v3.5.0-rc.1. The archive links below identify earlier work. See [candidate notes](RELEASE_NOTES_v0.3.0-rc.1.md).
+**Release candidate v0.3.0-rc.1.** This offline educational implementation-support resource adds a site rehearsal, referral exercises and monitoring cost checks for the proposed HEARTLAND implementation toolkit v3.5.0-rc.1. The archive links below identify earlier work. See [candidate notes](RELEASE_NOTES_v0.3.0-rc.1.md).
 
 **Published site:** https://guide.heartlandprotocol.org
 **Author:** Vicky Muller Ferreira, MD

@@ -7,6 +7,7 @@ test('published citation identifies the verified archive without relabeling its 
   const html = read('dist/about/index.html');
   assert.match(html, /https:\/\/doi.org\/10.5281\/zenodo.23076500/);
   assert.match(html, /Version 0.2.2/);
+  assert.ok(html.includes('https://doi.org/10.5281/zenodo.25370937'));
   assert.match(html, /source commit 3afd6e5/);
   assert.doesNotMatch(html, /23074675|pending publication/);
 });
